@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AtividadeIA")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d65b1d82528b800b0b6d155424e238a266691e11")]
 [assembly: System.Reflection.AssemblyProductAttribute("AtividadeIA")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AtividadeIA")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
