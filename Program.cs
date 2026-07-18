@@ -11,13 +11,15 @@ while (continuar == true)
     Console.WriteLine("╔══════════════════════════════════════╗");
     Console.WriteLine("║      Sistema Escolar EDPAN           ║");
     Console.WriteLine("╠══════════════════════════════════════╣");
+    Console.WriteLine("║  0. Cadastrar Aluno                  ║");
     Console.WriteLine("║  1. Cadastrar dados de teste         ║");
     Console.WriteLine("║  2. Buscar Aluno por ID              ║");
     Console.WriteLine("║  3. Buscar Curso por ID              ║");
     Console.WriteLine("║  4. Buscar Professor por ID          ║");
     Console.WriteLine("║  5. Buscar Turma por ID              ║");
     Console.WriteLine("║  6. Buscar Disciplina por ID         ║");
-    Console.WriteLine("║  0. Sair                             ║");
+    Console.WriteLine("║  7. Buscar Aluno por Nome            ║");
+    Console.WriteLine("║  9. Sair                             ║");
     Console.WriteLine("╚══════════════════════════════════════╝");
     Console.Write("Escolha uma opção: ");
 
@@ -25,6 +27,11 @@ while (continuar == true)
 
     switch (opcaoDigitada)
     {
+
+        case "0":
+            CadastrarAluno();
+            break;
+
         case "1":
             CadastrarDadosDeTeste();
             break;
@@ -144,7 +151,32 @@ while (continuar == true)
             Console.ReadLine();
             break;
 
-        case "0":
+        case "7":
+            Console.Write("Digite o nome do aluno: ");
+            string nomeAluno = Console.ReadLine() ?? "";
+
+            List<Aluno> alunos = Aluno.ObterPorNome(nomeAluno);
+
+            if (alunos.Count > 0)
+            {
+                Console.WriteLine($"\nForam encontrados {alunos.Count} aluno(s):\n");
+
+                foreach (Aluno aluno in alunos)
+                {
+                    aluno.Mostrar();
+                    Console.WriteLine("--------------------------------");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Nenhum aluno encontrado.");
+            }
+
+            Console.WriteLine("\nPressione ENTER para continuar...");
+    Console.ReadLine();
+    break;
+
+        case "9":
             continuar = false;
             Console.WriteLine("Encerrando o sistema. Até logo!");
             break;
@@ -153,6 +185,7 @@ while (continuar == true)
             Console.WriteLine("Opção inválida. Pressione Enter para tentar novamente...");
             Console.ReadLine();
             break;
+            
     }
 }
 
@@ -203,5 +236,64 @@ void CadastrarDadosDeTeste()
 
     Console.WriteLine("\nDados de teste cadastrados com sucesso!");
     Console.WriteLine("\nPressione Enter para voltar ao menu...");
+    Console.ReadLine();
+}
+void CadastrarAluno()
+{
+    Console.Clear();
+    Console.WriteLine("======================================");
+    Console.WriteLine("      CADASTRO DE ALUNO");
+    Console.WriteLine("======================================");
+
+    Console.Write("Nome: ");
+    string nome = Console.ReadLine() ?? "";
+
+    Console.Write("Sobrenome: ");
+    string sobrenome = Console.ReadLine() ?? "";
+
+    Console.Write("Data de nascimento (dd/MM/yyyy): ");
+    string dataTexto = Console.ReadLine() ?? "";
+
+    if (DateTime.TryParse(dataTexto, out DateTime dataNascimento))
+    {
+        Aluno aluno = new Aluno(nome, sobrenome, dataNascimento);
+
+        aluno.Salvar();
+
+        Console.WriteLine("\nAluno cadastrado com sucesso!");
+        Console.WriteLine($"ID: {aluno.Id}");
+
+        Console.WriteLine();
+        aluno.Mostrar();
+    }
+    else
+    {
+        Console.WriteLine("\nData inválida!");
+    }
+
+    Console.WriteLine("\nPressione ENTER para voltar ao menu...");
+    Console.ReadLine();
+}
+
+void BuscarAlunoPorNome()
+{
+    Console.Write("Digite o nome do aluno: ");
+    string nome = Console.ReadLine() ?? "";
+
+    List<Aluno> alunos = Aluno.ObterPorNome(nome);
+
+    if (alunos.Count > 0)
+    {
+        foreach (Aluno aluno in alunos)
+        {
+            aluno.Mostrar();
+        }
+    }
+    else
+    {
+        Console.WriteLine("Nenhum aluno encontrado.");
+    }
+
+    Console.WriteLine("\nPressione ENTER para continuar...");
     Console.ReadLine();
 }

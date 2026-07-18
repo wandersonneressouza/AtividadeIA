@@ -141,4 +141,36 @@ public class Aluno
         }
         return null;
     }
+
+    // Busca alunos pelo nome ou sobrenome (Active Record - Estático)
+    public static List<Aluno> ObterPorNome(string buscaNome)
+    {
+        List<Aluno> listaAlunos = new List<Aluno>();
+
+        using (MySqlConnection conexao = new MySqlConnection(ConfiguracaoBD.connectionString))
+        {
+            conexao.Open();
+            string sql = "SELECT id, nome, sobrenome, data_nascimento, criado_em FROM alunos WHERE nome LIKE @nome OR sobrenome LIKE @nome";
+            using (MySqlCommand comando = new MySqlCommand(sql, conexao))
+            {
+                comando.Parameters.AddWithValue("@nome", "%" + buscaNome + "%");
+                using (MySqlDataReader leitor = comando.ExecuteReader())
+                {
+                    while (leitor.Read() == true)
+                    {
+                        Aluno aluno = new Aluno(
+                            leitor.GetInt32("id"),
+                            leitor.GetString("nome"),
+                            leitor.GetString("sobrenome"),
+                            leitor.GetDateTime("data_nascimento"),
+                            leitor.GetDateTime("criado_em")
+                        );
+                        listaAlunos.Add(aluno);
+                    }
+                }
+            }
+        }
+
+        return listaAlunos;
+    }
 }
