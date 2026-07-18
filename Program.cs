@@ -176,6 +176,8 @@ while (continuar == true)
     Console.ReadLine();
     break;
 
+
+
         case "9":
             continuar = false;
             Console.WriteLine("Encerrando o sistema. Até logo!");
